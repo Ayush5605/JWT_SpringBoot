@@ -26,6 +26,10 @@ public class SecurityConfig {
     private UserDetailsService userDetailsService;
 
 
+    @Autowired
+    private JwtFilter jwtFilter;
+
+
     @Bean
     public AuthenticationProvider authProvider() {
 
@@ -51,7 +55,10 @@ public class SecurityConfig {
 
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-                );
+
+
+                )
+                .addFilterBefore(jwtFilter,UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
