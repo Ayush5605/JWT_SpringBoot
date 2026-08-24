@@ -1,6 +1,7 @@
 package com.JWT.JWT.service;
 
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
@@ -16,7 +17,7 @@ import java.util.Base64;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-
+import java.util.function.Function;
 
 
 @Service
@@ -63,13 +64,32 @@ public class JwtService {
 
 
     public String extractUserName(String token){
-        return "";
+        return extractClaim(token,Claims::getSubject);
 
+    }
+
+    private  <T> T extractClaim(String token, Function<Claims,T>claimResolver){
+        final Claims claims=extractAllClaims(token);
+        return claimResolver.apply(claims);
+    }
+
+    private Claims extractAllClaims(String token) {
+        return Jwts.parserBuilder()
+                .setSigningKey(getKey())
+                .build().parseClaimsJws(token).getBody();
     }
 
 
     public Boolean validateToken(String token, UserDetails userDetails){
         return true;
+    }
+
+    private boolean isTokenExpired(String token) {
+        return extractExpiration(token).before(new Date());
+    }
+
+    private Date extractExpiration(String token) {
+        return extractClaim(token, Claims::getExpiration);
     }
 
 }
