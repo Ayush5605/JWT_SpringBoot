@@ -5,6 +5,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.KeyGenerator;
@@ -58,6 +59,17 @@ public class JwtService {
         byte[] KeyBytes= Decoders.BASE64.decode(SECRET);
         return Keys.hmacShaKeyFor(KeyBytes);
 
+    }
+
+
+    public String extractUserName(String token){
+        return "";
+
+    }
+
+
+    public Boolean validateToken(String token, UserDetails userDetails){
+        return true;
     }
 
 }
